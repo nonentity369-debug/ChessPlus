@@ -318,6 +318,80 @@ public class ChessGame {
         s.whiteTurn=!s.whiteTurn;
     }
 
+    public boolean isDraw(){
+        return state.halfmove>=150 ||
+                isInsufficientMaterial() ||
+                repetitionCount()>=5;
+    }
+
+    public boolean isDrawByThreefoldRepetition(){
+        return repetitionCount()>=3;
+    }
+
+    private int repetitionCount(){
+        int count=0;
+        for(State past:history){
+            if(samePosition(state,past))count++;
+        }
+        return count;
+    }
+
+    private boolean samePosition(State a,State b){
+        if(a.whiteTurn!=b.whiteTurn ||
+                a.wK!=b.wK || a.wQ!=b.wQ ||
+                a.bK!=b.bK || a.bQ!=b.bQ ||
+                effectiveEpFile(a)!=effectiveEpFile(b))return false;
+
+        for(int r=0;r<8;r++)
+            for(int c=0;c<8;c++)
+                if(a.b[r][c]!=b.b[r][c])return false;
+
+        return true;
+    }
+
+    private int effectiveEpFile(State s){
+        if(s.epR<0 || s.epC<0)return -1;
+
+        int pawnRow=s.epR+(s.whiteTurn?1:-1);
+        int pawn=s.whiteTurn?PAWN:-PAWN;
+
+        for(int dc:new int[]{-1,1}){
+            int c=s.epC+dc;
+            if(inside(pawnRow,c)&&s.b[pawnRow][c]==pawn)
+                return s.epC;
+        }
+        return -1;
+    }
+
+    private boolean isInsufficientMaterial(){
+        int knights=0,bishops=0;
+        int bishopSquareColor=-1;
+        boolean bishopsSameColor=true;
+
+        for(int r=0;r<8;r++){
+            for(int c=0;c<8;c++){
+                int piece=state.b[r][c];
+                if(piece==0 || Math.abs(piece)==KING)continue;
+
+                int type=Math.abs(piece);
+                if(type==KNIGHT)knights++;
+                else if(type==BISHOP){
+                    bishops++;
+                    int color=(r+c)&1;
+                    if(bishopSquareColor<0)bishopSquareColor=color;
+                    else if(bishopSquareColor!=color)bishopsSameColor=false;
+                }else{
+                    return false;
+                }
+            }
+        }
+
+        int minors=knights+bishops;
+        if(minors==0)return true;
+        if(minors==1)return true;
+        return knights==0 && bishops>0 && bishopsSameColor;
+    }
+
     public String status(){
         List<Move> moves=getLegalMoves();
 
@@ -325,11 +399,17 @@ public class ChessGame {
             return inCheck(state.whiteTurn)?
                     "Мат! Победили "+(state.whiteTurn?"чёрные":"белые")+".":"Пат. Ничья.";
 
+        if(state.halfmove>=150)return "Ничья по правилу 75 ходов.";
+        if(isInsufficientMaterial())return "Ничья: недостаточно материала.";
+        if(repetitionCount()>=5)return "Ничья: пятикратное повторение позиции.";
+
         return (state.whiteTurn?"Ход белых":"Ход чёрных")+
                 (inCheck(state.whiteTurn)?" · Шах!":"");
     }
 
-    public boolean isFinished(){return getLegalMoves().isEmpty();}
+    public boolean isFinished(){
+        return getLegalMoves().isEmpty() || isDraw();
+    }
     public static boolean isWhite(int p){return p>0;}
 
     public static int value(int p){
