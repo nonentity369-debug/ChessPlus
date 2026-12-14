@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.graphics.*;
 import android.view.*;
 import android.widget.*;
+import android.media.*;
 import android.graphics.drawable.GradientDrawable;
 
 public class MainActivity extends Activity {
@@ -13,6 +14,7 @@ public class MainActivity extends Activity {
     private ChessGame game;
     private ChessBoardView board;
     private TextView status;
+    private ChessSoundPlayer sounds;
 
     private boolean vsAi = false;
     private boolean busy = false;
@@ -34,6 +36,7 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(bg);
         getWindow().setNavigationBarColor(bg);
 
+        sounds = new ChessSoundPlayer(this);
         showMenu();
     }
 
@@ -366,7 +369,13 @@ public class MainActivity extends Activity {
                 return;
             }
 
+            int capturedPiece = game.piece(chosen.tr, chosen.tc);
+            if (capturedPiece == 0 && chosen.enPassant) {
+                capturedPiece = game.piece(chosen.fr, chosen.tc);
+            }
+
             if (game.play(chosen)) {
+                playMoveSound(capturedPiece);
                 board.moved(chosen);
 
                 selectedR = selectedC = -1;
@@ -409,7 +418,13 @@ public class MainActivity extends Activity {
                     ChessGame.Move m =
                             new ChessGame.Move(fr, fc, tr, tc, values[w]);
 
+                    int capturedPiece = game.piece(m.tr, m.tc);
+                    if (capturedPiece == 0 && m.enPassant) {
+                        capturedPiece = game.piece(m.fr, m.tc);
+                    }
+
                     if (game.play(m)) {
+                        playMoveSound(capturedPiece);
                         board.moved(m);
 
                         selectedR = selectedC = -1;
@@ -439,13 +454,35 @@ public class MainActivity extends Activity {
 
                 busy = false;
 
-                if (move != null && game.play(move)) {
-                    board.moved(move);
+                if (move != null) {
+                    int capturedPiece = game.piece(move.tr, move.tc);
+                    if (capturedPiece == 0 && move.enPassant) {
+                        capturedPiece = game.piece(move.fr, move.tc);
+                    }
+
+                    if (game.play(move)) {
+                        playMoveSound(capturedPiece);
+                        board.moved(move);
+                    }
                 }
 
                 refreshStatus();
             });
         }).start();
+    }
+
+    private void playMoveSound(int capturedPiece) {
+        if (sounds == null || game == null) return;
+
+        if (game.isFinished()) {
+            sounds.playEnd();
+        } else if (game.inCheck(game.whiteTurn())) {
+            sounds.playCheck();
+        } else if (capturedPiece != 0) {
+            sounds.playCapture();
+        } else {
+            sounds.playMove();
+        }
     }
 
     private void refresh() {
@@ -462,6 +499,15 @@ public class MainActivity extends Activity {
         if (board != null && game != null) {
             board.setGame(game);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (sounds != null) {
+            sounds.release();
+            sounds = null;
+        }
+        super.onDestroy();
     }
 
     @Override
