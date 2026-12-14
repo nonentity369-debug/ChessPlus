@@ -73,7 +73,9 @@ public class ChessGame {
         ChessGame copy=new ChessGame();
         copy.state=new State(state);
         copy.history.clear();
-        copy.history.add(new State(copy.state));
+        for(State past:history){
+            copy.history.add(new State(past));
+        }
         return copy;
     }
 
