@@ -184,7 +184,7 @@ public class ChessGame {
                 if(!inside(nr,nc))continue;
 
                 int target=state.b[nr][nc];
-                if(target!=0&&isWhite(target)!=(p>0))
+                if(target!=0&&Math.abs(target)!=KING&&isWhite(target)!=(p>0))
                     addPawn(out,r,c,nr,nc);
 
                 if(nr==state.epR&&nc==state.epC){
@@ -219,7 +219,7 @@ public class ChessGame {
 
                     if(q==0)out.add(new Move(r,c,rr,cc));
                     else{
-                        if(isWhite(q)!=(p>0))out.add(new Move(r,c,rr,cc));
+                        if(Math.abs(q)!=KING&&isWhite(q)!=(p>0))out.add(new Move(r,c,rr,cc));
                         break;
                     }
 
@@ -268,7 +268,7 @@ public class ChessGame {
     }
 
     private void addIfFree(List<Move> out,int r,int c,int rr,int cc,int p){
-        if(inside(rr,cc)&&(state.b[rr][cc]==0||isWhite(state.b[rr][cc])!=(p>0)))
+        if(inside(rr,cc)&&(state.b[rr][cc]==0||(Math.abs(state.b[rr][cc])!=KING&&isWhite(state.b[rr][cc])!=(p>0))))
             out.add(new Move(r,c,rr,cc));
     }
 
