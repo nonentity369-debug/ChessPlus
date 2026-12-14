@@ -76,6 +76,10 @@ public class ChessAI {
             return 0;
         }
 
+        if (game.isDraw()) {
+            return 0;
+        }
+
         if (remaining <= 0) {
             return evaluate(game, aiWhite);
         }
