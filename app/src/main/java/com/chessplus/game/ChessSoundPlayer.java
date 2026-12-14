@@ -58,11 +58,12 @@ public final class ChessSoundPlayer {
                     output.toByteArray(), Base64.DEFAULT
             );
 
-            String safeName = assetName.replace('/', '_')
-                    .replace('.', '_');
+            String fileName = assetName.substring(
+                    assetName.lastIndexOf('/') + 1
+            ).replace(".b64", "");
 
             File file = new File(context.getCacheDir(),
-                    "chess_sound_" + safeName);
+                    "chess_sound_" + fileName);
 
             try (FileOutputStream stream = new FileOutputStream(file)) {
                 stream.write(audio);
