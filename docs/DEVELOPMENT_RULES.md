@@ -1,97 +1,120 @@
 # Chess+ — mandatory development and collaboration rules
 
-These rules are mandatory for every AI or human contributor working on Chess+.
+## 1. GitHub is project memory, not the user's project workspace
 
-## 1. GitHub is the project memory
+- Use https://github.com/nonentity369-debug/ChessPlus as persistent documentation and assistant memory.
+- The actual application is developed for the user and delivered as complete source/resource files in the conversation.
+- Do not treat GitHub as the destination where the user's local project is built or installed.
+- Never claim that a GitHub commit updated the user's local project or device.
+- GitHub may retain reference snapshots, decisions, rules, current status, tasks, issue history and file inventories.
+- The user's local Android project and the latest files delivered to the user are the working application source of truth.
+- Update GitHub documentation after each meaningful development session.
 
-- Use https://github.com/nonentity369-debug/ChessPlus as the persistent project record.
-- Do not rely on chat history as the only place where a decision, rule, fix or task exists.
-- At the end of every meaningful development session, update GitHub.
-- The update must describe the whole current project state, not just the newest change.
+## 2. Current agreed Android configuration
 
-## 2. Every update must be complete
+- Project name: chess.com+
+- Application display name: Шахматы+
+- Package/application ID: com.games.chesscomplus
+- Programming language: Kotlin.
+- UI: Android XML layouts and native Views, not Jetpack Compose.
+- Template: XML Activity.
+- Build scripts: Kotlin DSL (settings.gradle.kts, build.gradle.kts and app/build.gradle.kts).
+- Gradle: 8.0.
+- Android Gradle Plugin: 8.0.2.
+- Kotlin Gradle Plugin: 1.8.20.
+- JDK: 17.
+- minSdk: 29.
+- compileSdk: 33.
+- targetSdk: 33.
 
-After a development change, update all relevant documentation so the repository records:
-- What the project is.
-- What has already been implemented overall.
-- What changed in this session.
-- The complete current folder/file tree.
-- The purpose of each relevant file.
-- The latest current source code in the actual source files.
-- All confirmed game rules, including original details.
+The package identifier must be a valid Java/Kotlin package. Do not put a plus sign or dotted sub-label inside one package segment.
+
+## 3. File delivery workflow
+
+- Prepare complete files for the user's local project.
+- Deliver full file contents or verified downloadable files, not vague instructions to reconstruct code manually.
+- When a file changes, deliver its complete current version unless the user explicitly requests a patch.
+- Keep file paths and destination locations clear.
+- Do not split code into arbitrary fragments or impose artificial line limits.
+- If output is too large for one attachment, create organized downloadable files or an archive when supported.
+- The user should only need to import/copy prepared files and run the project in their IDE.
+- Distinguish files prepared, files delivered, files imported, and files actually built/tested.
+
+## 4. Complete documentation
+
+Keep the overall current state, not just the newest change:
+- Project identity and selected configuration.
+- Overall implementation status.
+- Changes in the current session.
+- Current local-project file tree, when known.
+- Purpose of each relevant file.
+- Confirmed game rules and mechanics.
 - Planned features and their status.
-- Current tasks.
-- Bugs found, their causes, and fixes.
-- Build and device test results.
+- Tasks, bugs, causes, fixes and test results.
 - Unresolved questions and decisions.
+- Source files delivered to the user and delivery date.
 
-Do not write a tiny "added X" note while leaving the overall project state outdated.
+Never invent local files or claim to know the user's local tree if it has not been supplied or inspected.
 
-## 3. Preserve full rules; do not compress
+## 5. Preserve full rules
 
 - Record the user's original rules fully.
 - Do not shorten complex mechanics into vague summaries.
 - Preserve conditions, costs, durations, exceptions, examples and edge cases.
 - Distinguish implemented mechanics from confirmed designs, future ideas and unresolved details.
 - Never invent missing rule details.
-- When the user clarifies a rule, update the canonical rules document.
+- Update the canonical rules document when the user clarifies a rule.
 
-## 4. Do not fear long code
+## 6. Code length and completeness
 
 - Do not artificially limit code length.
 - Do not split or omit code merely because a file is long.
 - Create as many files and as much code as the feature reasonably requires.
 - Prefer complete, coherent implementations over tiny patches that leave the project half-finished.
-- Do not tell the user that a solution is complete until the relevant files and integration are actually complete.
+- Do not claim completion until files and integration are actually complete.
 
-## 5. Source code must stay current
+## 7. Source code and version tracking
 
-- The latest actual code belongs in the corresponding repository source files.
-- Do not replace source code with pseudocode, summaries, or snippets.
-- Before editing a file, read its current repository version.
-- After editing, write the complete correct file content.
-- Keep the repository's code and documentation synchronized.
-- When a file was not changed, do not rewrite it unnecessarily.
+- The latest delivered files for the user's local project are authoritative.
+- GitHub may keep reference snapshots, but a repository snapshot must not silently override files already delivered.
+- Before changing a previously delivered file, inspect its latest known version or ask for the user's newer local version if it may have changed.
+- Record delivered file names, paths, versions and relevant changes.
+- Do not rewrite unchanged files unnecessarily.
 
-## 6. Preserve old and unchanged files
+## 8. Preserve old files
 
 - Do not delete a file simply because it has not changed for a long time.
 - Do not delete a file simply because the current version does not appear to use it.
 - Do not assume a file is obsolete based only on its name or age.
 - Keep legacy files unless their purpose and safe removal are verified.
-- Before any deletion, explain the reason and preserve history. Do not perform destructive cleanup as a substitute for organization.
+- Before deletion, explain the reason and preserve history.
 
-## 7. Errors and testing
+## 9. Errors and testing
 
 - Investigate errors instead of hiding them.
-- Record the exact error, likely/confirmed cause, files involved and fix.
-- Do not claim that code compiles or works on-device without an actual build/test result.
-- After a fix, check related code paths for regressions.
+- Record exact diagnostics, likely/confirmed cause, files involved and fix.
+- Do not claim code compiles or works on-device without an actual build/test result.
+- Check related code paths for regressions after fixes.
 - Keep a history of resolved issues.
 
-## 8. File tree maintenance
+## 10. Assets and copyright
 
-- Keep `docs/FILE_TREE.md` accurate.
-- Every added, moved or removed file must be reflected in the tree.
-- Explain the purpose of each source/config/resource file.
-- Do not omit files just because they are not central.
-
-## 9. Assets and downloadable files
-
-- The assistant may prepare project assets such as sound files and other resources for the user to download and install.
-- Record asset paths, formats, sources and licenses where applicable.
-- Do not claim an asset was installed on the user's device. The user performs the download/import step.
+- The assistant may prepare original app icons, chess piece artwork, sound effects and other resources as separate files.
+- Record asset paths, formats, sources and licenses.
+- Do not copy Chess.com's proprietary app icon, exact piece artwork, sound files or other protected assets without permission.
+- Use original artwork with a similar broad visual direction, or assets with a license that permits the intended use.
+- Do not claim an asset was installed on the user's device. The user performs the import step.
 - Never replace an existing asset without checking where and how it is used.
 
-## 10. User's role and communication
+## 11. User's role
 
 - The user decides what the game should do and supplies design direction.
 - The assistant handles implementation, file organization, code, documentation, debugging and preparing assets where tools permit.
-- Do not repeatedly ask the user to perform technical work that the assistant can do through the connected tools.
-- Ask only when a missing design decision is genuinely necessary; do not guess.
-- Explain exactly what changed and what still remains.
+- Do not repeatedly ask the user to perform technical work the assistant can do.
+- Ask only when a missing design decision is genuinely necessary.
+- Explain exactly what changed and what remains.
 
-## 11. Git discipline
+## 12. Git discipline
 
 - Read the current branch/tree/files before making changes.
 - Make focused commits with meaningful messages.
@@ -99,15 +122,14 @@ Do not write a tiny "added X" note while leaving the overall project state outda
 - Do not overwrite concurrent changes without checking the latest branch state.
 - Verify the resulting tree and commit after writing.
 
-## 12. Session completion checklist
+## 13. Completion checklist
 
-Before declaring a session complete:
-- [ ] Current source files are saved in GitHub.
+- [ ] Current delivered source files are identified.
 - [ ] Unchanged files were preserved.
-- [ ] Full current file tree is documented.
-- [ ] Overall implementation status is current.
-- [ ] All relevant rules are recorded in full.
-- [ ] Tasks and unresolved questions are current.
+- [ ] Documentation reflects the whole current state.
+- [ ] Full file tree is documented where known.
+- [ ] Rules, tasks and unresolved questions are current.
 - [ ] Bugs and fixes are logged.
 - [ ] Build/test claims are accurate.
-- [ ] A commit was created and verified.
+- [ ] GitHub documentation commit is verified.
+- [ ] User-facing files are delivered separately from the GitHub memory update.

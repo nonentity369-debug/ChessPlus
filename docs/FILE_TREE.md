@@ -1,54 +1,48 @@
-# Chess+ — current file tree
+# Chess+ — repository and local-project file inventories
 
-Updated 2026-12-17 after adding the native Android project and first green UI.
+Updated 2026-12-17.
 
-```text
-ChessPlus/
-├── README.md
-├── SOUND_CREDITS.md
-├── settings.gradle                         # Gradle project name and module inclusion
-├── build.gradle                            # Root Android Gradle Plugin declaration
-├── gradle.properties                       # Gradle JVM and AndroidX settings
-├── gradle/
-│   └── wrapper/
-│       └── gradle-wrapper.properties       # Gradle 8.13 distribution settings
-├── docs/
-│   ├── RULES.md                            # Full game rules and JoJo design
-│   ├── PROJECT_STATE.md                    # Current implementation/configuration status
-│   ├── FILE_TREE.md                        # This complete file inventory
-│   ├── TASKS.md                            # Tasks, known gaps and test log
-│   └── DEVELOPMENT_RULES.md                # Mandatory development rules
-└── app/
-    ├── build.gradle                         # Android app module configuration
-    └── src/main/
-        ├── AndroidManifest.xml              # Launcher activity and app declaration
-        ├── assets/sounds/
-        │   ├── capture.mp3.b64              # Preserved legacy capture sound
-        │   ├── check.mp3.b64                # Preserved legacy check sound
-        │   ├── checkmate.mp3.b64            # Preserved legacy game-end sound
-        │   └── move.ogg.b64                 # Preserved legacy move sound
-        ├── java/
-        │   ├── com/games/chessplus/
-        │   │   ├── MainActivity.java        # New Russian green menu and local game flow
-        │   │   └── ChessBoardView.java      # Custom 8×8 chessboard drawing and touch input
-        │   └── com/chessplus/game/
-        │       ├── ChessAI.java             # Preserved earlier AI implementation
-        │       ├── ChessBoardView.java      # Preserved earlier orange board renderer
-        │       ├── ChessGame.java           # Reused classic chess rules engine
-        │       ├── ChessSoundPlayer.java    # Preserved sound decoder/player
-        │       └── MainActivity.java        # Preserved earlier orange UI, no longer launcher
-        └── res/
-            ├── drawable/
-            │   └── ic_launcher.xml          # Preserved earlier launcher icon
-            └── values/
-                ├── colors.xml               # Green palette
-                ├── strings.xml               # Russian app name
-                └── styles.xml                # Native dark theme
-```
+## Important distinction
 
-## Important
+This GitHub tree is the assistant's project memory repository. It is not necessarily the user's local Android project tree. The user receives the actual working source files and assets through the conversation. Do not assume a repository file is already imported into the user's IDE.
 
-- Old source files and assets are intentionally preserved.
-- The new launcher package is `com.games.chessplus`.
-- The existing chess rules engine remains in `com.chessplus.game` and is imported by the new Activity.
-- The Gradle wrapper JAR and launch scripts are not yet present; only wrapper distribution properties have been added.
+## New target project tree (planned; not yet delivered)
+
+The following is the intended Kotlin/XML project layout. It is a plan, not a claim that these files already exist locally.
+
+    chess.com+/
+    ├── settings.gradle.kts
+    ├── build.gradle.kts
+    ├── gradle.properties
+    ├── gradle/wrapper/gradle-wrapper.properties
+    └── app/
+        ├── build.gradle.kts
+        └── src/main/
+            ├── AndroidManifest.xml
+            ├── java/com/games/chesscomplus/
+            │   └── MainActivity.kt
+            └── res/
+                ├── layout/activity_main.xml
+                ├── drawable/ (original app icon, board and piece resources)
+                ├── values/
+                │   ├── colors.xml
+                │   ├── strings.xml
+                │   └── themes.xml
+                └── mipmap-*/ (launcher icon variants)
+
+Additional Kotlin classes, layouts, drawables, fonts and sound resources will be added when required. Expand this into the exact delivered tree as files are prepared.
+
+## Historical repository tree
+
+The current repository still contains the earlier Java/Groovy prototype:
+- Root Groovy Gradle files: settings.gradle, build.gradle.
+- App Groovy Gradle file: app/build.gradle.
+- Old Java UI and chess engine under app/src/main/java/com/.
+- Old sound assets under app/src/main/assets/sounds/.
+- Existing documentation under docs/.
+
+These files are retained for history/reference. They are not the new Kotlin/XML target project and should not be blindly copied into it.
+
+## Inventory maintenance rule
+
+When Kotlin/XML files are delivered, update the planned tree into a complete exact file inventory with each file's purpose and delivery status. Do not claim a local file exists until it has been delivered or inspected.

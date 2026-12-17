@@ -1,56 +1,63 @@
 # Chess+ — tasks and issue log
 
-## Completed in the 2026-12-17 native-project setup
+## Completed: project decisions (2026-12-17)
 
-- [x] Selected Native Project → No Activity; created the launcher Activity manually.
-- [x] Set project name to Chess+.
-- [x] Set Russian application label to Шахматы+.
-- [x] Selected package/application ID `com.games.chessplus`.
-- [x] Selected Java and native Android Views/custom View (no Compose).
-- [x] Selected Groovy DSL.
-- [x] Added AGP 8.13.0 / Gradle 8.13 / JDK 17 configuration.
-- [x] Set minSdk 23, compileSdk 36 and targetSdk 35.
-- [x] Added dark-green main menu with Local Game, Online and Mods entries.
-- [x] Added local two-player chess screen and custom chessboard view.
-- [x] Connected the new UI to the preserved chess rules engine.
-- [x] Added legal move hints, selection and previous-move highlighting.
-- [x] Added promotion dialog, undo and restart.
-- [x] Preserved all old source files and sound assets.
+- [x] Project name: chess.com+.
+- [x] App display name: Шахматы+.
+- [x] Valid package: com.games.chesscomplus.
+- [x] Programming language: Kotlin.
+- [x] UI: XML layouts + native Android Views.
+- [x] Template: XML Activity.
+- [x] Build scripts: Kotlin DSL.
+- [x] Gradle: 8.0.
+- [x] Android Gradle Plugin pairing: 8.0.2.
+- [x] Kotlin Gradle Plugin pairing: 1.8.20.
+- [x] JDK: 17.
+- [x] minSdk: 29.
+- [x] compileSdk/targetSdk baseline: 33.
+- [x] Collaboration rule: GitHub is assistant memory; actual project files are delivered to the user.
 
-## Priority 1 — build and verify
+## Priority 1 — create the new Kotlin/XML project for the user
 
-- [ ] Add Gradle wrapper scripts and wrapper JAR, or confirm AndroidIDE supplies them.
-- [ ] Open/sync the project in AndroidIDE.
-- [ ] Run a clean debug build.
-- [ ] Fix any compile/resource/Gradle errors and record exact diagnostics.
-- [ ] Install and test on the user's Android device.
-- [ ] Verify board sizing and piece glyph rendering on device.
-- [ ] Test castling, en passant, promotion, check, checkmate, stalemate, undo and restart.
+- [ ] Prepare Kotlin DSL Gradle settings and root build files.
+- [ ] Prepare app module Gradle file with selected package and SDK values.
+- [ ] Prepare Android manifest and XML Activity layout.
+- [ ] Prepare Kotlin launcher Activity.
+- [ ] Implement green main menu with Local / Online / Mods navigation.
+- [ ] Implement local chessboard and connect a Kotlin chess rules engine.
+- [ ] Prepare original launcher icon/avatar artwork.
+- [ ] Prepare original or appropriately licensed chess piece artwork.
+- [ ] Prepare original or appropriately licensed chess sounds.
+- [ ] Deliver all complete files and assets to the user in the conversation.
+- [ ] Record exact delivered file tree and versions here.
 
-## Priority 2 — improve classic chess
+## Priority 2 — build and verify
 
-- [ ] Add a move list / algebraic notation.
-- [ ] Add captured-piece display.
-- [ ] Add clocks and optional time controls.
-- [ ] Add AI opponent to the new green UI.
-- [ ] Add settings for board orientation and coordinates.
-- [ ] Add move/capture/check sounds using the preserved audio assets.
-- [ ] Add user-provided avatar after the user supplies it.
+- [ ] User imports the delivered project into the local IDE.
+- [ ] Run Gradle sync with Gradle 8.0 / AGP 8.0.2 / Kotlin 1.8.20 / JDK 17.
+- [ ] Run clean debug build.
+- [ ] Fix compile/resource/Gradle errors from exact diagnostics.
+- [ ] Install and test on the user's phone and tablet.
+- [ ] Verify board sizing, touch handling and piece rendering.
 
-## Priority 3 — major planned modes
+## Priority 3 — game features
 
-- [ ] Design and implement online multiplayer transport/server.
-- [ ] Design a mod framework.
-- [ ] Add mod selection screen and JoJo mod entry.
-- [ ] Implement JoJo mod only after unresolved rule details are clarified.
+- [ ] Finish complete classic chess rules and UI.
+- [ ] Add move list, captured pieces and clocks.
+- [ ] Add AI opponent.
+- [ ] Add settings.
+- [ ] Implement online multiplayer.
+- [ ] Implement mod framework.
+- [ ] Add JoJo mod after unresolved rules are clarified.
 
-## Known limitations in this initial UI
+## Known status
 
-- Online and Mods are navigable information screens, not functioning network/mod systems yet.
-- No AI selection is exposed in the new green menu yet.
-- The new board uses Unicode chess glyphs; final appearance must be checked on the actual device.
-- No successful Gradle build or device test has been recorded yet.
+- New Kotlin/XML source: not yet prepared/delivered.
+- New APK build: not run.
+- Online mode: planned, not implemented.
+- Mod framework: planned, not implemented.
+- Exact Chess.com assets: do not copy without permission; use original/licensed alternatives.
 
 ## Bug log
 
-No confirmed runtime bug has been reproduced yet. Add exact reproduction details, expected/actual behavior, cause, fix and test result when an issue is found.
+No new Kotlin/XML build errors have been observed because the new project has not yet been built.
