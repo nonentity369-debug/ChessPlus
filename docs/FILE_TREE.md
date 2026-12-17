@@ -1,80 +1,38 @@
 # File tree and delivery status
 
-## Local project starter delivered to user
-Archive: `chess_com_plus_starter.zip`
+## Delivered source snapshot 0.1
+Archive: chessplus_source_0_1.zip
+Project root inside archive: chessplus_full/
 
-```text
-chess_com_plus/
-├── settings.gradle.kts
-├── build.gradle.kts
-├── gradle.properties
-├── gradle/
-│   └── wrapper/
-│       └── gradle-wrapper.properties
-├── README_FIRST.txt
-└── app/
+    chessplus_full/
+    ├── settings.gradle.kts
     ├── build.gradle.kts
-    └── src/main/
-        ├── AndroidManifest.xml
-        ├── java/com/games/chesscomplus/
-        │   └── MainActivity.kt
-        └── res/
-            ├── layout/
-            │   └── activity_main.xml
-            └── values/
+    ├── gradle.properties
+    ├── gradle/wrapper/gradle-wrapper.properties
+    ├── README_FIRST.md
+    └── app/
+        ├── build.gradle.kts
+        └── src/main/
+            ├── AndroidManifest.xml
+            ├── java/com/games/chesscomplus/
+            │   ├── MainActivity.kt
+            │   ├── chess/ChessEngine.kt
+            │   ├── ui/ChessBoardView.kt
+            │   ├── network/LanSession.kt
+            │   └── analysis/GameCoach.kt
+            └── res/values/
                 ├── colors.xml
                 ├── strings.xml
                 └── themes.xml
-```
 
-## Planned architecture (not yet implemented)
-The following is a proposed organization for the full application, not a claim that these files already exist:
+## Verified
+- ChessEngine.kt compiles standalone with kotlinc.
+- Smoke test: 20 legal moves from initial position; e2-e4; Black has 20 legal replies.
+- Android build/device test not performed.
+- gradle-wrapper.jar not included.
 
-```text
-app/src/main/
-├── AndroidManifest.xml
-├── java/com/games/chesscomplus/
-│   ├── MainActivity.kt
-│   ├── navigation/
-│   ├── ui/
-│   │   ├── home/
-│   │   ├── game/
-│   │   ├── mods/
-│   │   ├── online/
-│   │   ├── settings/
-│   │   ├── analysis/
-│   │   └── profile/
-│   ├── chess/
-│   │   ├── model/
-│   │   ├── rules/
-│   │   ├── notation/
-│   │   └── engine/
-│   ├── multiplayer/
-│   │   ├── discovery/
-│   │   ├── host/
-│   │   └── protocol/
-│   ├── mods/
-│   │   ├── api/
-│   │   └── jojo/
-│   ├── analysis/
-│   ├── audio/
-│   └── data/
-└── res/
-    ├── layout/
-    ├── drawable/
-    ├── mipmap-*/
-    ├── raw/
-    ├── values/
-    └── xml/
-```
+## Legacy repository
+Existing Java/Groovy root app and old package com.games.chessplus remain historical reference. New project package is com.games.chesscomplus. Do not silently overwrite legacy files.
 
-## Delivery notes
-- Starter archive contains 12 files.
-- `gradle-wrapper.jar` is not included.
-- Starter menu and local-game placeholder only.
-- No full chess implementation exists yet.
-- Latest user-reported build failed at Android resource linking; exact local cause is not yet identified.
-- Build status: no successful build verified.
-
-## Repository memory
-Legacy Java/Groovy prototype files remain historical references. Do not silently delete or overwrite them.
+## Remaining architecture
+Further work is required for analysis engine, brilliant-move labels, AI teacher, exact JoJo mod rules, complete LAN robustness/discovery, clocks, SAN/PGN, sounds, custom piece assets, avatar editor and full settings.
