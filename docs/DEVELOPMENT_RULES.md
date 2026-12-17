@@ -134,7 +134,6 @@ Never invent local files or claim to know the user's local tree if it has not be
 - [ ] GitHub documentation commit is verified.
 - [ ] User-facing files are delivered separately from the GitHub memory update.
 
-
 ## 14. Mandatory file paths in every code delivery
 
 - Whenever code is delivered to the user, always include the exact destination path for every file, relative to the project root.
@@ -144,3 +143,14 @@ Never invent local files or claim to know the user's local tree if it has not be
 - For an archive, include the archive link and the complete project-relative file tree (or clearly identify the included files).
 - Never invent a path. Ensure it matches the documented/current project structure, and mark proposed paths as proposed if the structure is not yet confirmed.
 - This rule applies to every code handoff, including new files, replacements, patches and debugging fixes.
+
+## 15. GitHub update and verification after every conversation turn
+
+- After every user message and the assistant's corresponding response in this project conversation, update the GitHub project memory with any new information, decisions, requirements, code changes, errors, test results, corrections or status changes from that turn.
+- Do not wait for a large milestone or the end of a development session.
+- If a turn introduces no project-relevant change, still check the relevant current GitHub documentation and verify that it remains consistent; do not create a meaningless commit solely to create activity.
+- After every GitHub write, verify the resulting commit and reread the changed file or otherwise confirm the committed content.
+- Keep the complete project state, rules, file tree, task list and error history current, not merely the newest message.
+- Explicitly record when local project state is unknown or differs from repository memory. Never silently assume GitHub matches the user's device.
+- If GitHub access or a write fails, tell the user plainly; never claim an update succeeded when it did not.
+- GitHub remains project memory. Updating it does not modify, build or install the user's local Android project.
