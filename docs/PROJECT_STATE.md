@@ -3,75 +3,45 @@
 ## Current configuration
 - Project: chess.com+
 - App label: Шахматы+
-- Intended package: com.games.chesscomplus
-- Kotlin, Android XML Views, XML Activity, Kotlin DSL
+- Package: com.games.chesscomplus
+- Kotlin, Android Views, XML resources, Kotlin DSL
 - Gradle 8.0, AGP 8.0.2, Kotlin plugin 1.8.20, JDK 17
 - minSdk 29, compileSdk 33, targetSdk 33
 
-## Delivered starter snapshot
-A first local-project starter archive was prepared and delivered in the conversation as `chess_com_plus_starter.zip`. It contains 12 files: Gradle Kotlin DSL configuration, wrapper properties, manifest, MainActivity, one XML layout, colors, strings, theme and a readme. The starter shows a green main menu with Local Game, Online and Mods buttons. Local Game opens a placeholder screen; Online and Mods show development notices.
-This is only a scaffold. It is not a playable chess game and has not been successfully built/verified.
+## Delivered implementation snapshot (2026-12-17)
+A new standalone source project was generated and delivered as chessplus_source_0_1.zip in the conversation. Project root folder inside the archive: chessplus_full/.
+It contains a real first implementation, not just the old menu scaffold:
+- Main menu with Local Game, Mods, Wi-Fi Online and Settings.
+- Interactive board and local two-player play.
+- Kotlin chess rules engine with legal move filtering, castling, en passant, promotion to queen by default, check/checkmate/stalemate, 50-move draw, insufficient material and threefold repetition.
+- Basic manual-IP TCP LAN host/join, host=White/client=Black, move message synchronization.
+- Basic local settings and a post-game local material/check summary.
 
-## Latest user-reported build result (2026-12-17)
-The user's Android IDE ran a Gradle debug build. SDK Platform 33 was installed successfully and resource processing started, but the build failed at `:app:processDebugResources`.
-Reported missing resources:
-- `color/colorPrimary`
-- `color/colorPrimaryDark`
-- `color/colorAccent`
-- `style/Theme.AppCompat.Light.DarkActionBar`
-- Theme attributes `colorPrimary`, `colorPrimaryDark`, `colorAccent`
-Warnings about experimental `android.aapt2FromMavenOverride=/usr/bin/aapt2` and SDK XML v4 were also reported, but were not the fatal error.
+## Verification
+- Standalone chess engine compiled successfully with kotlinc.
+- Smoke test passed: initial position has 20 legal moves; e2-e4 applies correctly; Black then has 20 legal moves.
+- Android Gradle build and device test have NOT been run. This execution environment has Java/Kotlin compiler but no Android SDK/Gradle executable.
+- The archive does not contain gradle-wrapper.jar. Use IDE-installed Gradle or regenerate wrapper.
+- Do not claim full Android build success.
+
+## Explicitly incomplete
+- No Stockfish or other chess analysis engine. Brilliant-move classification is not implemented.
+- Current post-game coach is a transparent local heuristic summary, not a generative AI teacher and not engine analysis.
+- JoJo mod mechanics are not implemented. Prior conversation search did not recover the complete exact rules; do not invent them.
+- LAN currently uses manual IP and a simple TCP line protocol. No automatic discovery, room code, robust reconnect, host migration or hardened protocol.
+- No clocks, full SAN/PGN, takeback, sound assets, selectable piece packs, custom avatar editor or finished settings.
+- Board pieces currently use system Unicode glyphs, not a custom original vector set.
+- No copied Chess.com proprietary assets/source/branding.
 
 ## Repository/local-project mismatch
-Inspected GitHub main:
-- `colors.xml` defines app_background, panel_background, panel_elevated, accent_green, board_light, board_dark, text_primary, text_secondary.
-- `strings.xml` defines app_name as Шахматы+.
-- `styles.xml` defines AppTheme with parent `@android:style/Theme.Material.NoActionBar`, no AppCompat reference.
-- `AndroidManifest.xml` references `@style/AppTheme` and activity `com.games.chessplus.MainActivity`.
-- Intended package remains `com.games.chesscomplus`.
-- `app/src/main/res/values/themes.xml` was not found.
-The local AppCompat/resource-linking failure therefore does not match the inspected repository files. Its exact local source remains unknown. Do not guess the final fix.
+The legacy repository root still contains the older Java/Groovy app (com.games.chessplus). The new Kotlin project uses com.games.chesscomplus and is delivered as a separate project snapshot to avoid silently overwriting legacy files. The GitHub root is project memory; it does not update the user's local IDE project.
 
-## New product direction (2026-12-17)
-User requests a comprehensive Chess+ application inspired by Chess.com, with an original implementation and original/licensed assets:
-- Main navigation: Local game, Mods, Online game, Settings.
-- Full chessboard, pieces, move interactions and standard chess functionality.
-- Original sounds, app icon/avatar and visual assets.
-- Local two-player game.
-- Online multiplayer over the same Wi-Fi/LAN, with no accounts.
+## User requirements preserved
+- Main navigation: local game, mods, online game, settings.
+- No account/login.
 - No chess-playing bot.
-- Brilliant-move annotations/analysis.
-- AI teacher reviewing the game after the game ends.
-- Mods framework; JoJo mod is an existing planned mod.
-- No registration/login.
-Full details and open technical decisions are in `docs/PRODUCT_SPEC.md`.
-
-Important interpretation:
-- "Online" in the current request means same-Wi-Fi LAN multiplayer, not global internet matchmaking.
-- "Бриллиантовые ходы" is provisionally interpreted as a move-quality annotation, not a diamond currency.
-- The AI teacher is a post-game coach, not a playing opponent.
-- Recreate broad functionality and product structure, not proprietary Chess.com source code, exact interface artwork, sounds, branding or assets. Chess+ assets must be original or properly licensed.
-
-## Delivery expectations
-User wants GitHub documentation updated first, followed by complete code delivery in the conversation. GitHub remains project memory and does not update the user's local app. Every delivered file must have its exact project-relative path. Do not claim build success without a real build.
-
-## Not yet implemented
-- Full chessboard and legal chess engine.
-- Original pieces, board themes, icon/avatar and sound pack.
-- Local game flow.
-- LAN host/join/synchronization.
-- Mods framework / JoJo mod.
-- Settings.
-- Brilliant move analysis.
-- Post-game AI teacher.
-- No successful Android build or device test is verified.
-
-## Next implementation sequence
-1. Reconcile starter source files/package/theme against the actual user project and fix resource-linking failure.
-2. Implement core chess domain model and complete legal move engine.
-3. Implement responsive board UI, local two-player game, notation, clocks, captured pieces and sound/assets.
-4. Implement main navigation, local profile/avatar and settings.
-5. Implement LAN multiplayer without accounts.
-6. Implement mod framework and JoJo mod using the user's exact rules.
-7. Implement move-quality analysis and post-game AI teacher without adding a chess-playing bot.
-8. Build, test, fix and deliver a complete coherent source snapshot.
+- Online means same-Wi-Fi/LAN, not global matchmaking.
+- Brilliant moves mean move-quality labels, not currency.
+- AI teacher is intended as post-game coach, not an opponent.
+- Original/licensed visuals and sounds only.
+- Every delivered file must have its exact project-relative path.
