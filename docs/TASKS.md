@@ -1,63 +1,35 @@
-# Chess+ — tasks and issue log
+# Tasks
 
-## Completed: project decisions (2026-12-17)
+## Completed
+- [x] Confirm project name, app label and package.
+- [x] Confirm Kotlin, XML Activity and Kotlin DSL.
+- [x] Confirm Gradle 8.0 / AGP 8.0.2 / Kotlin 1.8.20 / JDK 17 / SDK levels.
+- [x] Deliver first Android project scaffold archive to user.
+- [x] Add mandatory rule: every code delivery must include the exact project-relative path for every file.
 
-- [x] Project name: chess.com+.
-- [x] App display name: Шахматы+.
-- [x] Valid package: com.games.chesscomplus.
-- [x] Programming language: Kotlin.
-- [x] UI: XML layouts + native Android Views.
-- [x] Template: XML Activity.
-- [x] Build scripts: Kotlin DSL.
-- [x] Gradle: 8.0.
-- [x] Android Gradle Plugin pairing: 8.0.2.
-- [x] Kotlin Gradle Plugin pairing: 1.8.20.
-- [x] JDK: 17.
-- [x] minSdk: 29.
-- [x] compileSdk/targetSdk baseline: 33.
-- [x] Collaboration rule: GitHub is assistant memory; actual project files are delivered to the user.
+## Current scaffold limitations
+- [ ] Add gradle-wrapper.jar or generate wrapper through the user's IDE.
+- [ ] Import and sync project in the user's Android IDE.
+- [ ] Run an actual build and record diagnostics.
+- [ ] Verify layout on phone and tablet.
 
-## Priority 1 — create the new Kotlin/XML project for the user
+## Priority 1: playable local chess
+- [ ] Implement chessboard UI and original piece assets.
+- [ ] Implement complete legal move generation.
+- [ ] Implement check, checkmate, stalemate, castling, en passant and promotion.
+- [ ] Add move history, captured pieces and clocks.
+- [ ] Deliver every changed/new file with its full project-relative path.
 
-- [ ] Prepare Kotlin DSL Gradle settings and root build files.
-- [ ] Prepare app module Gradle file with selected package and SDK values.
-- [ ] Prepare Android manifest and XML Activity layout.
-- [ ] Prepare Kotlin launcher Activity.
-- [ ] Implement green main menu with Local / Online / Mods navigation.
-- [ ] Implement local chessboard and connect a Kotlin chess rules engine.
-- [ ] Prepare original launcher icon/avatar artwork.
-- [ ] Prepare original or appropriately licensed chess piece artwork.
-- [ ] Prepare original or appropriately licensed chess sounds.
-- [ ] Deliver all complete files and assets to the user in the conversation.
-- [ ] Record exact delivered file tree and versions here.
+## Priority 2: core application
+- [ ] Settings screen.
+- [ ] Local game setup.
+- [ ] AI opponent.
+- [ ] Original sound effects and app icon integration.
 
-## Priority 2 — build and verify
+## Priority 3: future modes
+- [ ] Online multiplayer.
+- [ ] Mod selection and mod framework.
+- [ ] JoJo mod.
 
-- [ ] User imports the delivered project into the local IDE.
-- [ ] Run Gradle sync with Gradle 8.0 / AGP 8.0.2 / Kotlin 1.8.20 / JDK 17.
-- [ ] Run clean debug build.
-- [ ] Fix compile/resource/Gradle errors from exact diagnostics.
-- [ ] Install and test on the user's phone and tablet.
-- [ ] Verify board sizing, touch handling and piece rendering.
-
-## Priority 3 — game features
-
-- [ ] Finish complete classic chess rules and UI.
-- [ ] Add move list, captured pieces and clocks.
-- [ ] Add AI opponent.
-- [ ] Add settings.
-- [ ] Implement online multiplayer.
-- [ ] Implement mod framework.
-- [ ] Add JoJo mod after unresolved rules are clarified.
-
-## Known status
-
-- New Kotlin/XML source: not yet prepared/delivered.
-- New APK build: not run.
-- Online mode: planned, not implemented.
-- Mod framework: planned, not implemented.
-- Exact Chess.com assets: do not copy without permission; use original/licensed alternatives.
-
-## Bug log
-
-No new Kotlin/XML build errors have been observed because the new project has not yet been built.
+## Status
+The delivered archive is a starter scaffold only, not a playable chess game. No successful Android build has been verified.
