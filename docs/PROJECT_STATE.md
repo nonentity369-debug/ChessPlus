@@ -1,66 +1,70 @@
 # Chess+ — project state
 
-Last repository inspection: 2026-12-17. This document describes the checked-in repository, not assumptions about a local copy.
+Last updated: 2026-12-17.
 
-## Repository
+## Project identity and Android configuration
 
-- GitHub: https://github.com/nonentity369-debug/ChessPlus
-- Default branch: `main`
-- Package namespace in source: `com.chessplus.game`
-- Checked-in source language: Java
-- Android activity: `MainActivity`
+- Project/repository name: `Chess+`.
+- Russian app display name: `Шахматы+`.
+- Package / application ID: `com.games.chessplus`.
+- Main implementation language: Java.
+- Native template choice: Native Project → No Activity; the launcher Activity is created manually in source.
+- Android UI: native Android Views and a custom-drawn chessboard View; no Compose.
+- Build script: Groovy DSL.
+- Android Gradle Plugin: 8.13.0.
+- Gradle distribution: 8.13.
+- JDK: 17.
+- compileSdk: 36.
+- targetSdk: 35.
+- minSdk: 23 (Android 6.0).
+- Version: 1.0 / versionCode 1.
 
-## Implemented in the current source
+AGP 8.13.0 requires Gradle 8.13 and JDK 17. See Android's official AGP release notes.
 
-| Feature | Current status | Main file |
-|---|---|---|
-| Classic chess game logic | Present in source | `ChessGame.java` |
-| Legal move generation / check / end state | Present in source | `ChessGame.java` |
-| Pawn promotion | Present in source and UI | `ChessGame.java`, `MainActivity.java` |
-| Local two-player game on one device | Present in source | `MainActivity.java` |
-| AI opponent | Present in source | `ChessAI.java`, `MainActivity.java` |
-| Easy / medium / hard AI difficulty | Present in source | `ChessAI.java`, `MainActivity.java` |
-| Undo | Present in source | `ChessGame.java`, `MainActivity.java` |
-| Board rendering and legal-move hints | Present in source | `ChessBoardView.java` |
-| Move animation | Present in source | `ChessBoardView.java` |
-| Move / capture / check / game-end sounds | Present in source | `ChessSoundPlayer.java`, assets |
-| Custom dark/orange interface | Present in source | `MainActivity.java` |
-| Launcher icon | Present in source | `ic_launcher.xml` |
+## Current implementation
 
-Presence in source does not by itself prove that the app has been built and tested successfully on the user's current device. Record actual test results in TASKS.md.
+### Implemented in checked-in source
+- Native Android launcher Activity and dark-green menu.
+- Russian app label Шахматы+.
+- Main menu entries: local game, online, mods.
+- Local two-player chess on one device.
+- Custom-drawn 8×8 board with green/cream squares and chess piece glyphs.
+- Selection of pieces and legal move hints.
+- Highlighting for the selected square and previous move.
+- Chess rules engine reused from the preserved `com.chessplus.game.ChessGame` source:
+  - legal moves and check safety,
+  - castling,
+  - en passant,
+  - all four promotion choices,
+  - checkmate and stalemate,
+  - insufficient-material draw,
+  - 75-move draw and fivefold repetition.
+- Undo and restart controls.
+- Online and Mods menu destinations explain that their systems are planned and not yet connected.
 
-## Planned, not implemented in current source
+### Not implemented yet
+- Actual online/network multiplayer or server matchmaking.
+- Mod engine and mod selection/installation.
+- JoJo mod mechanics.
+- AI opponent in the new green UI.
+- Custom user avatar integration.
+- Full move list, clocks, settings and sound preferences.
 
-- JoJo mod and its phase/HP system.
-- Races, fighting styles, Stands and combinations.
-- Special abilities and random abilities.
-- Vampire, zombie, parasite, hypnosis, freeze, laser and spike mechanics.
-- Day/night, sunlight and invisibility/detection.
-- LAN/Wi-Fi multiplayer.
-- A general mod selection/management system.
+## Preserved legacy implementation
 
-Full specification: [RULES.md](RULES.md).
+The original `app/src/main/java/com/chessplus/game/` Java files remain intact. They include the earlier orange-themed UI, board renderer, AI, sound player and chess engine. They were not deleted merely because the new green interface is now the launcher. The new app imports and uses the existing `com.chessplus.game.ChessGame` engine.
 
-## Build configuration issue
+## Build status
 
-The complete GitHub tree retrieved on 2026-12-17 contains no:
-- `settings.gradle` / `settings.gradle.kts`
-- root `build.gradle` / `build.gradle.kts`
-- `app/build.gradle` / `app/build.gradle.kts`
-- `gradlew` / `gradlew.bat`
-- `gradle/wrapper/*)
+Build files have now been added:
+- `settings.gradle`
+- root `build.gradle`
+- `app/build.gradle`
+- `gradle.properties`
+- `gradle/wrapper/gradle-wrapper.properties`
 
-Therefore the repository, as currently checked in, does not contain enough visible Gradle project configuration for a reproducible standard Gradle build. This must be investigated before making claims about buildability. Do not guess the user's local project configuration.
+The wrapper properties specify Gradle 8.13. The wrapper scripts and wrapper JAR are not included yet; AndroidIDE/Gradle installation must supply the wrapper or run the configured Gradle version. No actual Android build or device test has been executed in this session. Do not claim that APK compilation has passed until it is run.
 
-## Known technical details
+## Visual direction
 
-- `AndroidManifest.xml` declares `com.chessplus.game.MainActivity` as launcher activity.
-- Activity is portrait-oriented.
-- App label is Chess+.
-- Theme is Android Material Light NoActionBar, while the app draws a dark custom interface.
-- Sound files are stored as Base64 text assets and decoded at runtime; see SOUND_CREDITS.md.
-- The last recorded repository commit before this documentation pass was `71b310e522902f4eb9c14ef208b7eadc0c4a6a24` ("Keep audio extensions when decoding bundled sounds").
-
-## Current code is authoritative
-
-For exact code, read the source files in `app/src/main/java/com/chessplus/game/`. This status document is an inventory, not a substitute for source. When source changes, refresh the inventory and code references.
+The new interface uses dark forest green, mid-green panels, cream/green chess squares and light/dark pieces. The user's own avatar is intentionally not included; the user will supply it later.

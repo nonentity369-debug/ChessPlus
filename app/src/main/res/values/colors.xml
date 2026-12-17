@@ -1,0 +1,10 @@
+<resources>
+    <color name="app_background">#101A16</color>
+    <color name="panel_background">#1B2A22</color>
+    <color name="panel_elevated">#263A2E</color>
+    <color name="accent_green">#81B64C</color>
+    <color name="board_light">#EEEED2</color>
+    <color name="board_dark">#769656</color>
+    <color name="text_primary">#F5F7F2</color>
+    <color name="text_secondary">#AAB8AC</color>
+</resources>

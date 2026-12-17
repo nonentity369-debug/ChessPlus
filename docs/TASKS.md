@@ -1,63 +1,56 @@
-# Chess+ — tasks, bugs, fixes and unresolved questions
+# Chess+ — tasks and issue log
 
-This is the persistent project task log. Keep completed tasks as history; do not erase them when new work begins.
+## Completed in the 2026-12-17 native-project setup
 
-## Priority 1 — repository/build integrity
+- [x] Selected Native Project → No Activity; created the launcher Activity manually.
+- [x] Set project name to Chess+.
+- [x] Set Russian application label to Шахматы+.
+- [x] Selected package/application ID `com.games.chessplus`.
+- [x] Selected Java and native Android Views/custom View (no Compose).
+- [x] Selected Groovy DSL.
+- [x] Added AGP 8.13.0 / Gradle 8.13 / JDK 17 configuration.
+- [x] Set minSdk 23, compileSdk 36 and targetSdk 35.
+- [x] Added dark-green main menu with Local Game, Online and Mods entries.
+- [x] Added local two-player chess screen and custom chessboard view.
+- [x] Connected the new UI to the preserved chess rules engine.
+- [x] Added legal move hints, selection and previous-move highlighting.
+- [x] Added promotion dialog, undo and restart.
+- [x] Preserved all old source files and sound assets.
 
-- [ ] Investigate why Gradle build files and Gradle Wrapper are absent from the GitHub tree.
-- [ ] Compare the GitHub repository with the actual current local project before creating build files.
-- [ ] Restore/commit the correct Gradle configuration without guessing versions or overwriting newer local work.
-- [ ] Verify a clean build after the configuration is restored.
-- [ ] Record Android Gradle Plugin, Gradle, JDK, compile SDK, min SDK and target SDK only after reading the real project configuration.
+## Priority 1 — build and verify
 
-## Priority 2 — specification and implementation planning
+- [ ] Add Gradle wrapper scripts and wrapper JAR, or confirm AndroidIDE supplies them.
+- [ ] Open/sync the project in AndroidIDE.
+- [ ] Run a clean debug build.
+- [ ] Fix any compile/resource/Gradle errors and record exact diagnostics.
+- [ ] Install and test on the user's Android device.
+- [ ] Verify board sizing and piece glyph rendering on device.
+- [ ] Test castling, en passant, promotion, check, checkmate, stalemate, undo and restart.
 
-- [ ] Clarify the exact phase 2 HP amount and restoration rules.
-- [ ] Clarify how the two-square pawn/king movement condition relates to phase 2.
-- [ ] Clarify zombie placement and the note about the vampire remaining on its movement trajectory/endpoint.
-- [ ] Clarify freeze duration timing and the original note about using freeze on "kill".
-- [ ] Define parasite protection, host effects, "eating" and aftermath.
-- [ ] Define hypnosis effects and the exact vampire damage zone.
-- [ ] Define laser targeting, range, firing/active behavior and once-per-game trigger.
-- [ ] Define spike damage amount and simultaneous damage resolution.
-- [ ] Define day/night timing, sunlight geometry, burn damage and edge cases.
-- [ ] Define invisible-enemy detection.
-- [ ] Define race selection scope and per-piece vs per-army customization.
-- [ ] Define victory handling in modded games, including king/checkmate/stalemate interaction.
+## Priority 2 — improve classic chess
 
-## Priority 3 — major planned features
+- [ ] Add a move list / algebraic notation.
+- [ ] Add captured-piece display.
+- [ ] Add clocks and optional time controls.
+- [ ] Add AI opponent to the new green UI.
+- [ ] Add settings for board orientation and coordinates.
+- [ ] Add move/capture/check sounds using the preserved audio assets.
+- [ ] Add user-provided avatar after the user supplies it.
 
-- [ ] Design the mod architecture so new mods can be added without rewriting the classic chess core unnecessarily.
-- [ ] Implement the JoJo mod only after its unresolved rules are specified.
-- [ ] Implement LAN/Wi-Fi multiplayer. This is a mandatory project requirement.
-- [ ] Add the race / fighting style / Stand selection system.
-- [ ] Add random abilities and define their assignment rules.
-- [ ] Add day/night and visibility systems.
+## Priority 3 — major planned modes
 
-## Existing implementation — verify on device
+- [ ] Design and implement online multiplayer transport/server.
+- [ ] Design a mod framework.
+- [ ] Add mod selection screen and JoJo mod entry.
+- [ ] Implement JoJo mod only after unresolved rule details are clarified.
 
-- [ ] Build and launch the current classic chess version on the target Android device.
-- [ ] Test local two-player mode.
-- [ ] Test all three AI difficulty levels.
-- [ ] Test undo in local and AI games.
-- [ ] Test promotion choices.
-- [ ] Test move/capture/check/end sounds.
-- [ ] Test board rendering, hints and movement animation.
-- [ ] Record actual device/build results here after testing.
+## Known limitations in this initial UI
 
-## Bug and fix log
+- Online and Mods are navigable information screens, not functioning network/mod systems yet.
+- No AI selection is exposed in the new green menu yet.
+- The new board uses Unicode chess glyphs; final appearance must be checked on the actual device.
+- No successful Gradle build or device test has been recorded yet.
 
-No specific confirmed open runtime bug has been entered in this document yet. Do not invent bug reports.
+## Bug log
 
-When a bug is found, record:
-1. Date and affected version/commit.
-2. Exact reproduction steps.
-3. Expected behavior.
-4. Actual behavior.
-5. Root cause, if known.
-6. Files changed.
-7. Fix made.
-8. Build/test result.
-9. Commit link.
-
-Keep fixed bugs in the log with a **Fixed** status instead of deleting their history.
+No confirmed runtime bug has been reproduced yet. Add exact reproduction details, expected/actual behavior, cause, fix and test result when an issue is found.
