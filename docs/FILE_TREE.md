@@ -27,12 +27,54 @@ chess_com_plus/
                 └── themes.xml
 ```
 
+## Planned architecture (not yet implemented)
+The following is a proposed organization for the full application, not a claim that these files already exist:
+
+```text
+app/src/main/
+├── AndroidManifest.xml
+├── java/com/games/chesscomplus/
+│   ├── MainActivity.kt
+│   ├── navigation/
+│   ├── ui/
+│   │   ├── home/
+│   │   ├── game/
+│   │   ├── mods/
+│   │   ├── online/
+│   │   ├── settings/
+│   │   ├── analysis/
+│   │   └── profile/
+│   ├── chess/
+│   │   ├── model/
+│   │   ├── rules/
+│   │   ├── notation/
+│   │   └── engine/
+│   ├── multiplayer/
+│   │   ├── discovery/
+│   │   ├── host/
+│   │   └── protocol/
+│   ├── mods/
+│   │   ├── api/
+│   │   └── jojo/
+│   ├── analysis/
+│   ├── audio/
+│   └── data/
+└── res/
+    ├── layout/
+    ├── drawable/
+    ├── mipmap-*/
+    ├── raw/
+    ├── values/
+    └── xml/
+```
+
 ## Delivery notes
-- The archive contains 12 files.
+- Starter archive contains 12 files.
 - `gradle-wrapper.jar` is not included.
-- The main menu and local-game placeholder are implemented.
-- No chessboard, chess rules engine, AI, online mode or mod system exists yet.
-- Build status: not tested.
+- Starter menu and local-game placeholder only.
+- No full chess implementation exists yet.
+- Latest user-reported build failed at Android resource linking; exact local cause is not yet identified.
+- Build status: no successful build verified.
 
 ## Repository memory
 Legacy Java/Groovy prototype files remain historical references. Do not silently delete or overwrite them.
