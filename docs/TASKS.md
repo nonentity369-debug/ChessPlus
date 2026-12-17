@@ -1,61 +1,46 @@
 # Tasks
 
-## Completed
-- [x] Confirm project name, app label and intended package.
-- [x] Confirm Kotlin, XML Activity and Kotlin DSL.
-- [x] Confirm Gradle 8.0 / AGP 8.0.2 / Kotlin 1.8.20 / JDK 17 / SDK levels.
-- [x] Deliver first Android project scaffold archive to user.
-- [x] Add mandatory rule: every code delivery includes exact project-relative paths.
-- [x] Add rule to update/check GitHub project memory after every conversation turn and verify every write.
-- [x] Record the user's full product direction in `docs/PRODUCT_SPEC.md`.
+## Implemented in source snapshot 0.1
+- [x] New standalone Kotlin/XML Android project scaffold, package com.games.chesscomplus.
+- [x] Main navigation: Local Game, Mods, Wi-Fi Online, Settings.
+- [x] Interactive 8x8 board.
+- [x] Local two-player game.
+- [x] Chess move generation and legal king-safety filtering.
+- [x] Castling, en passant, queen-default promotion.
+- [x] Check, checkmate, stalemate, 50-move draw, insufficient material, threefold repetition.
+- [x] Manual-IP TCP LAN host/join and basic move synchronization.
+- [x] Basic local settings.
+- [x] Transparent heuristic post-game summary.
+- [x] Standalone chess engine compilation and smoke test.
 
-## Current debugging
-- [ ] Identify local resource file referencing `Theme.AppCompat.Light.DarkActionBar`.
-- [ ] Identify references to `colorPrimary`, `colorPrimaryDark`, `colorAccent`.
-- [ ] Reconcile local resource files with repository snapshot.
-- [ ] Deliver full corrected resource files with exact paths.
-- [ ] Re-run debug build and record actual result.
+## Remaining core-game work
+- [ ] Add move notation/SAN, complete move list, PGN export/import and takeback.
+- [ ] Add clocks and time controls.
+- [ ] Expand rule regression tests, especially castling, en passant, promotion, repetition and draw edge cases.
+- [ ] Improve board coordinates, accessibility, responsive layout and piece assets.
+- [ ] Add original audio assets and sound settings.
 
-## Phase 1: core chess
-- [ ] Design chess domain model and immutable game state.
-- [ ] Implement complete legal move generation.
-- [ ] Implement check, checkmate, stalemate, castling, en passant, promotion, repetition and draw rules.
-- [ ] Implement move notation/history, captured pieces and clocks.
-- [ ] Build responsive chessboard UI and interaction.
-- [ ] Add original board/piece themes and move/capture/check/castling/promotion/game-end sounds.
-- [ ] Implement local two-player game on one device.
+## LAN multiplayer
+- [x] Manual-IP TCP host/join on port 38291.
+- [x] Basic host-White/client-Black move exchange.
+- [ ] Automatic discovery / room code.
+- [ ] Robust protocol framing, validation, reconnect, timeout, host departure and network-change handling.
+- [ ] End-to-end tests on two Android devices.
 
-## Phase 2: app experience
-- [ ] Replace starter menu with navigation: Local game, Mods, Online game, Settings.
-- [ ] Implement original app icon, local avatar/profile identity and profile presentation (no account).
-- [ ] Implement settings and appearance/audio controls.
+## Mods
+- [ ] Build isolated mod API and mod ruleset lifecycle.
+- [ ] Implement JoJo mod only after exact mechanics are recovered. Do not invent missing rules.
+- [ ] Add mod selection, descriptions and per-mod settings.
 
-## Phase 3: LAN multiplayer
-- [ ] Implement host/create game and join game on same Wi-Fi/LAN.
-- [ ] Choose discovery + room code/IP fallback design.
-- [ ] Implement authoritative/safe move synchronization and state validation.
-- [ ] Handle permissions, connection loss, reconnect and host departure.
-- [ ] No registration, login or global matchmaking in current requested scope.
+## Analysis and teaching
+- [ ] Integrate Stockfish or another real chess analysis engine.
+- [ ] Implement engine-backed move evaluations and brilliant-move classification.
+- [ ] Implement actual post-game AI teacher based on engine lines and recorded positions.
+- [x] Basic non-engine heuristic review is present; do not describe it as AI or engine analysis.
 
-## Phase 4: mods
-- [ ] Implement isolated mod API/framework.
-- [ ] Add mod selection and details.
-- [ ] Implement JoJo mod from the user's exact previously specified rules; do not invent missing mechanics.
-
-## Phase 5: analysis and teaching
-- [ ] Select and integrate chess analysis engine.
-- [ ] Define brilliant-move and other move-quality classification thresholds.
-- [ ] Implement post-game analysis of actual recorded positions and moves.
-- [ ] Implement AI teacher explanations and candidate improvements.
-- [ ] Ensure analysis is not a chess-playing bot opponent.
-- [ ] Decide offline behavior and whether any external AI service is allowed; do not silently require accounts or paid APIs.
-
-## Product constraints
-- [x] No user accounts/login required.
-- [x] No chess-playing bot opponent.
-- [x] Online mode means same-Wi-Fi LAN multiplayer for now, not global matchmaking.
-- [x] Original/licensed assets only; do not copy Chess.com's proprietary source/art/sounds/branding.
-- [x] "Brilliant moves" provisionally means move-quality annotations, not diamond currency.
-
-## Status
-Product scope is documented but not implemented. Existing delivered project is only a starter scaffold. The user's latest reported build failed during resource linking; the exact local cause remains unknown. No successful Android build is verified.
+## Verification / delivery
+- [x] Deliver source ZIP with full file tree.
+- [x] Compile standalone chess engine and pass initial-position/e2-e4 smoke test.
+- [ ] Run Android Gradle build in Android SDK environment.
+- [ ] Install and test on Android device.
+- [ ] Mirror complete new source snapshot under a dedicated GitHub directory without overwriting legacy app.
