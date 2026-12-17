@@ -133,3 +133,14 @@ Never invent local files or claim to know the user's local tree if it has not be
 - [ ] Build/test claims are accurate.
 - [ ] GitHub documentation commit is verified.
 - [ ] User-facing files are delivered separately from the GitHub memory update.
+
+
+## 14. Mandatory file paths in every code delivery
+
+- Whenever code is delivered to the user, always include the exact destination path for every file, relative to the project root.
+- Put the path immediately before or alongside that file's code/content, so it cannot be confused with another file.
+- Example: `app/src/main/java/com/games/chesscomplus/MainActivity.kt`.
+- For multiple files, provide a separate explicit path for each one; never give a collection of anonymous code blocks.
+- For an archive, include the archive link and the complete project-relative file tree (or clearly identify the included files).
+- Never invent a path. Ensure it matches the documented/current project structure, and mark proposed paths as proposed if the structure is not yet confirmed.
+- This rule applies to every code handoff, including new files, replacements, patches and debugging fixes.
